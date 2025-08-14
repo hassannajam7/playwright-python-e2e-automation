@@ -1,11 +1,21 @@
-# Playwright + Python – E2E Test Suites
+# Playwright + Python – E2E Test Automation
 
-The same ToMarket and Squash Daddy test cases as the Cypress suites in this repo, rewritten in **Python** with **[Playwright](https://playwright.dev/python/)** and **pytest**. **611 tests** in total.
+End-to-end UI test automation for two real-world web apps, written in **Python** with **[Playwright](https://playwright.dev/python/)** and **pytest**. **611 tests** across login, signup, dashboards, payments and multi-step forms, including positive, negative, edge-case, accessibility, network and responsive checks.
+
+These suites are a port of my Cypress (JavaScript) suites: [cypress-e2e-test-automation](https://github.com/hassannajam7/cypress-e2e-test-automation).
+
+## Projects
+
+| Folder | App | What is covered | Tests |
+| --- | --- | --- | --- |
+| [tomarket](tomarket) | ToMarket web app | Sign-in page (UI, validation, remember me, keyboard, security, responsive), admin login, distributors, add user, impersonation, dashboard cards | 46 |
+| [squashdaddy/signup](squashdaddy/signup) | Squash Daddy | Login page and multi-step parent signup with child profiles | 181 |
+| [squashdaddy/coach](squashdaddy/coach) | Squash Daddy | Coach login, dashboard, inbox, athletes, programs wizard, schedule, Add Session and Block Time modals | 384 |
 
 ## Structure
 
 ```
-Playwright-Python/
+.
 ├── tomarket/
 │   ├── test_signin.py              # Sign-in page: UI, validation, remember me, accessibility, responsive
 │   └── test_authentication.py      # Admin login, distributors, add user, impersonation, dashboard cards
@@ -41,7 +51,7 @@ Fixed `cy.wait(3000)` pauses after each assertion were dropped, since Playwright
 ## Setup
 
 ```bash
-cd Playwright-Python
+cd playwright-python-e2e-automation
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
